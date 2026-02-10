@@ -1,0 +1,55 @@
+{
+    "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.17/MicrosoftTeams.schema.json",
+    "manifestVersion": "1.17",
+    "version": "1.0.0",
+    "id": "${{TEAMS_APP_ID}}",
+    "developer": {
+        "name": "Custom Approvals",
+        "websiteUrl": "https://localhost:53000",
+        "privacyUrl": "https://localhost:53000/privacy",
+        "termsOfUseUrl": "https://localhost:53000/terms"
+    },
+    "name": {
+        "short": "Custom Approvals",
+        "full": "Custom Approvals Dashboard"
+    },
+    "description": {
+        "short": "A custom approvals management tab for Microsoft Teams.",
+        "full": "This application provides a fully custom UI for managing Microsoft Teams approval requests. Create, review, approve, and reject approval requests directly from within Teams using a modern React-based interface with Fluent UI components."
+    },
+    "icons": {
+        "color": "color.png",
+        "outline": "outline.png"
+    },
+    "accentColor": "#5B5FC7",
+    "staticTabs": [
+        {
+            "entityId": "approvals-dashboard",
+            "name": "Approvals",
+            "contentUrl": "${{TAB_ENDPOINT}}/index.html#/tab",
+            "scopes": [
+                "personal"
+            ],
+            "context": [
+                "personalTab"
+            ]
+        }
+    ],
+    "permissions": [
+        "identity",
+        "messageTeamMembers"
+    ],
+    "validDomains": [
+        "${{TAB_DOMAIN}}",
+        "*.login.microsoftonline.com",
+        "*.microsoftonline.com",
+        "graph.microsoft.com"
+    ],
+    "webApplicationInfo": {
+        "id": "${{AZURE_CLIENT_ID}}",
+        "resource": "api://${{TAB_DOMAIN}}/${{AZURE_CLIENT_ID}}"
+    },
+    "showLoadingIndicator": true,
+    "isFullScreen": false,
+    "defaultBlockUntilAdminAction": false
+}
